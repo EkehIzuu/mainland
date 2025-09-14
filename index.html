@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mainland Oil & Gas – Station Supervisor Application</title>
+  <style>
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+      100% { transform: scale(1); }
+    }
+    
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      15%, 45%, 75% { transform: translateX(-10px); }
+      30%, 60%, 90% { transform: translateX(10px); }
+    }
+    
+    @keyframes success {
+      0% { transform: scale(0); opacity: 0; }
+      70% { transform: scale(1.1); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(-45deg, #ee1e26, #d62d30, #a7cd3a, #8fb13d);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+      color: #333;
+      padding: 20px;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+    }
+    
+    form {
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      max-width: 600px;
+      width: 100%;
+      margin: auto;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      animation: fadeIn 0.8s ease-out, pulse 3s ease-in-out 0.8s;
+      transform-origin: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    form:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    }
+    
+    h2 {
+      text-align: center;
+      color: #ee1e26;
+      margin-bottom: 25px;
+      position: relative;
+      animation: fadeIn 1s ease-out 0.2s both;
+    }
+    
+    h2:after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(to right, #ee1e26, #a7cd3a);
+      margin: 10px auto 0;
+      border-radius: 2px;
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+      animation: fadeIn 0.6s ease-out both;
+    }
+    
+    /* Stagger animations for form groups */
+    .form-group:nth-child(1) { animation-delay: 0.3s; }
+    .form-group:nth-child(2) { animation-delay: 0.4s; }
+    .form-group:nth-child(3) { animation-delay: 0.5s; }
+    .form-group:nth-child(4) { animation-delay: 0.6s; }
+    .form-group:nth-child(5) { animation-delay: 0.7s; }
+    .form-group:nth-child(6) { animation-delay: 0.8s; }
+    .form-group:nth-child(7) { animation-delay: 0.9s; }
+    .form-group:nth-child(8) { animation-delay: 1.0s; }
+    .form-group:nth-child(9) { animation-delay: 1.1s; }
+    .form-group:nth-child(10) { animation-delay: 1.2s; }
+    
+    label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 8px;
+      color: #444;
+      transition: color 0.3s ease;
+    }
+    
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 15px;
+      transition: all 0.3s ease;
+      box-sizing: border-box;
+    }
+    
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #a7cd3a;
+      box-shadow: 0 0 0 3px rgba(167, 205, 58, 0.2);
+      transform: translateY(-2px);
+    }
+    
+    input:hover, select:hover, textarea:hover {
+      border-color: #aaa;
+    }
+    
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+    
+    button {
+      margin-top: 25px;
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(to right, #ee1e26, #d62d30);
+      color: #fff;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+      animation: fadeIn 1s ease-out 1.3s both;
+    }
+    
+    button:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: 0.5s;
+    }
+    
+    button:hover:before {
+      left: 100%;
+    }
+    
+    button:hover {
+      background: linear-gradient(to right, #d62d30, #ee1e26);
+      transform: translateY(-3px);
+      box-shadow: 0 7px 15px rgba(238, 30, 38, 0.3);
+    }
+    
+    button:active {
+      transform: translateY(1px);
+    }
+    
+    /* File input styling */
+    input[type="file"] {
+      padding: 8px;
+      background: #f9f9f9;
+    }
+    
+    /* Success message */
+    .success-message {
+      display: none;
+      text-align: center;
+      background: #f0fff0;
+      padding: 20px;
+      border-radius: 8px;
+      border-left: 4px solid #a7cd3a;
+      margin-top: 20px;
+      animation: success 0.5s ease-out forwards;
+    }
+    
+    /* Shake animation for invalid fields */
+    .invalid {
+      animation: shake 0.5s ease-in-out;
+      border-color: #ee1e26 !important;
+    }
+  </style>
+</head>
+<body>
+
+<form id="applyForm"
+      action="https://formspree.io/f/mblabnyq"
+      method="POST"
+      enctype="multipart/form-data">    <h2>Apply for Station Supervisor</h2>
+
+    <div class="form-group">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="name" required>
+    </div>
+
+    <div class="form-group">
+      <label for="address">Address</label>
+      <input type="text" id="address" name="address" required>
+    </div>
+
+    <div class="form-group">
+      <label for="phone">Phone Number</label>
+      <input type="tel" id="phone" name="phone" required>
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email Address</label>
+      <input type="email" id="email" name="email" required>
+    </div>
+
+    <div class="form-group">
+      <label for="certificate">Highest Certificate Obtained</label>
+      <input type="text" id="certificate" name="certificate" required>
+    </div>
+
+    <div class="form-group">
+      <label for="experience">Years of Work Experience</label>
+      <input type="number" id="experience" name="experience" min="0" required>
+    </div>
+
+    <div class="form-group">
+      <label for="location">Preferred Location</label>
+      <select id="location" name="location" required>
+        <option value="">-- Select --</option>
+        <option value="Abuja">Abuja – Kuchikaw, Abuja-Keffi Road</option>
+        <option value="Calabar">Calabar – Diamond Hill</option>
+        <option value="Onitsha">Onitsha – Onitsha-33 Road</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="cover">Short Cover Note</label>
+      <textarea id="cover" name="cover" rows="4" placeholder="Tell us why you want this role..."></textarea>
+    </div>
+    <div class="form-group">
+      <label for="availability">Availability to Start</label>
+      <select id="availability" name="availability" required>
+        <option value="">-- Select --</option>
+        <option value="Immediate">Immediate</option>
+        <option value="2 weeks">2 Weeks</option>
+        <option value="1 month">1 Month</option>
+      </select>
+    </div>
+
+    <button type="submit" id="submitBtn">Submit Application</button>
+    
+    <div class="success-message" id="successMessage">
+      <h3>Application Submitted Successfully!</h3>
+      <p>Thank you for applying. We'll be in touch soon.</p>
+    </div>
+  </form>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const form = document.getElementById('applicationForm');
+      const submitBtn = document.getElementById('submitBtn');
+      const successMessage = document.getElementById('successMessage');
+      
+      // Add animation to form elements when they come into view
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.animationPlayState = 'running';
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      
+      // Observe all form groups
+      document.querySelectorAll('.form-group').forEach(group => {
+        group.style.animationPlayState = 'paused';
+        observer.observe(group);
+      });
+      
+      // Form validation with animation feedback
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        let isValid = true;
+        const requiredFields = form.querySelectorAll('[required]');
+        
+        requiredFields.forEach(field => {
+          if (!field.value.trim()) {
+            isValid = false;
+            field.classList.add('invalid');
+            
+            // Remove invalid class after animation completes
+            setTimeout(() => {
+              field.classList.remove('invalid');
+            }, 500);
+          }
+        });
+        
+        if (isValid) {
+          // Simulate form submission success
+          submitBtn.textContent = 'Submitting...';
+          submitBtn.disabled = true;
+          
+          setTimeout(() => {
+            form.reset();
+            successMessage.style.display = 'block';
+            submitBtn.textContent = 'Submit Application';
+            submitBtn.disabled = false;
+            
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+              successMessage.style.display = 'none';
+            }, 5000);
+          }, 1500);
+        }
+      });
+      
+      // Remove invalid class when user starts typing
+      const inputs = form.querySelectorAll('input, select, textarea');
+      inputs.forEach(input => {
+        input.addEventListener('input', function() {
+          this.classList.remove('invalid');
+        });
+      });
+    });
+  </script>
+</body>
+</html>
